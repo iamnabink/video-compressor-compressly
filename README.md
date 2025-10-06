@@ -1,16 +1,19 @@
-# video_compression_app
+# Easy video compressor
 
-A new Flutter project.
+Short and sweet. A simple, modern Flutter app to compress videos on Android, iOS, and macOS.
 
-## Getting Started
+## What it does
+- Pick a video (or capture) and choose a quality preset and export format.
+- Smooth progress while compressing; safe (no accidental overwrites).
+- Android/iOS: saves the result into your Photos/Gallery (album: "Compressed").
+- macOS: you select the output folder before compressing.
 
-This project is a starting point for a Flutter application.
+## Run it
+```bash
+flutter pub get
+flutter run         # or: -d android | -d ios | -d macos
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Developer
+- GitHub: https://github.com/iamnabink
+- Website: https://www.nabrajkhadka.com.np
