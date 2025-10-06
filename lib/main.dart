@@ -12,7 +12,8 @@ class VideoCompressionApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Video Compression',
+      debugShowCheckedModeBanner: false,
+      title: 'Easy video compressor',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,

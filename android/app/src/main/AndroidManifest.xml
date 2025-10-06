@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <application
-        android:label="video_compression_app"
+        android:label="Easy video compressor"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
