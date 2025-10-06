@@ -18,7 +18,7 @@ class VideoCompressionApp extends StatelessWidget {
     );
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Easy video compressor',
+      title: 'Compressly Video Compressor',
       theme: ThemeData(
         colorScheme: colorScheme,
         useMaterial3: true,

@@ -49,7 +49,7 @@ class _CompressionHomePageState extends State<CompressionHomePage> {
       animation: service,
       builder: (context, _) {
         return Scaffold(
-          appBar: AppBar(title: const Text('Easy video compressor')),
+          appBar: AppBar(title: const Text('Compressly Video Compressor')),
           body: ListView(
             padding: EdgeInsets.zero,
             children: [
