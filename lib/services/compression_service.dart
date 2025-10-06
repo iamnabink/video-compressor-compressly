@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:video_compress/video_compress.dart';
+import 'package:gallery_saver_plus/gallery_saver.dart';
 
 class CompressionService extends ChangeNotifier {
   File? inputFile;
@@ -103,6 +104,7 @@ class CompressionService extends ChangeNotifier {
   Future<File> _moveToExportWithExtension(File file) async {
     final Directory baseDir = await _getExportBaseDir();
     if (!await baseDir.exists()) await baseDir.create(recursive: true);
+
     final String baseName = file.uri.pathSegments.last.split('.').first;
     final String targetPath =
         '${baseDir.path}/$baseName${exportExtension.startsWith('.') ? exportExtension : '.$exportExtension'}';
@@ -111,7 +113,19 @@ class CompressionService extends ChangeNotifier {
       try {
         await file.delete();
       } catch (_) {}
+      // On mobile, also save to system Photos/Gallery
+      if (Platform.isAndroid || Platform.isIOS) {
+        try {
+          await GallerySaver.saveVideo(out.path, albumName: 'Compressed');
+        } catch (_) {}
+      }
       return out;
+    }
+    // On mobile, still attempt to add to gallery (in case already at target)
+    if (Platform.isAndroid || Platform.isIOS) {
+      try {
+        await GallerySaver.saveVideo(file.path, albumName: 'Compressed');
+      } catch (_) {}
     }
     return file;
   }
