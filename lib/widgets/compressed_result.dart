@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:video_compress/video_compress.dart';
 
@@ -9,17 +11,16 @@ class CompressedResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String name = (info.path != null && info.path!.isNotEmpty)
+        ? Uri.file(info.path!).pathSegments.last
+        : 'output';
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Output: ${info.path}',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text('Output: $name', maxLines: 1, overflow: TextOverflow.ellipsis),
             if (info.filesize != null)
               Text(
                 'Size: ${(info.filesize! / (1024 * 1024)).toStringAsFixed(2)} MB',
@@ -30,7 +31,7 @@ class CompressedResult extends StatelessWidget {
               children: [
                 TextButton.icon(
                   icon: const Icon(Icons.folder_open),
-                  label: const Text('Show in folder'),
+                  label: const Text('View file'),
                   onPressed: () async {
                     if (info.path != null) {
                       await revealInFileManager(info.path!);
